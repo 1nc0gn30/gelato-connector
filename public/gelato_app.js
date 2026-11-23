@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initOpenAccessState() {
-  const badge = document.getElementById("licenseBadge");
+  const badge = document.getElementById("openAccessBadge");
   if (badge) {
     badge.innerText = "✦ OPEN SOURCE";
   }
