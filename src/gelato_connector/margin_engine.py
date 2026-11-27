@@ -1,14 +1,26 @@
 """Gelato Multi-Currency Margin & Profit Calculator Engine.
 
-Engineered by 1nc0gn30 (@1nc0gn30) • NullAI Platform.
+Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 100% Python Standard Library — Zero External Dependencies.
 """
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+import math
+from typing import Any, Dict
 from .catalog import get_product
-from .shipping_engine import get_shipping_quote
+from .shipping_engine import FX_TO_USD, convert_currency, get_shipping_quote, normalize_country_code
+
+
+def _base_cost_in_currency(product: Dict[str, Any], curr: str) -> float:
+    """Resolve bundled product base cost in the requested currency."""
+    if curr == "USD":
+        return float(product["base_cost_usd"])
+    if curr == "EUR":
+        return float(product["base_cost_eur"])
+    if curr == "GBP":
+        return float(product["base_cost_gbp"])
+    return convert_currency(float(product["base_cost_usd"]), "USD", curr)
 
 
 def calculate_margins(
@@ -19,55 +31,65 @@ def calculate_margins(
     destination_country: str = "US",
     quantity: int = 1
 ) -> Dict[str, Any]:
-    """Calculate exact costs, platform fees, net profit, and margins across currencies."""
+    """Calculate FX-safe costs, platform fees, net profit, and margins across currencies."""
     product = get_product(product_id)
     if not product:
         raise ValueError(f"Unknown product ID '{product_id}'")
+    if isinstance(retail_price, bool) or not isinstance(retail_price, (int, float)) or not math.isfinite(retail_price) or retail_price < 0:
+        raise ValueError("retail_price must be a non-negative finite number")
+    if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 1:
+        raise ValueError("quantity must be a positive integer (>= 1)")
 
-    curr = currency.upper()
-    if curr == "EUR":
-        base_cost = product["base_cost_eur"]
-    elif curr == "GBP":
-        base_cost = product["base_cost_gbp"]
-    else:
-        base_cost = product["base_cost_usd"]
+    curr = str(currency or "USD").strip().upper()
+    if curr not in FX_TO_USD:
+        raise ValueError(f"Unsupported currency '{curr}'. Supported: {', '.join(FX_TO_USD.keys())}")
 
-    # Production cost
+    dest_norm = normalize_country_code(destination_country)
+    base_cost = _base_cost_in_currency(product, curr)
+
+    # Production cost in requested currency
     total_production = round(base_cost * quantity, 2)
 
-    # Shipping cost
-    ship_data = get_shipping_quote(product["id"], destination_country, is_express=False, quantity=quantity)
-    shipping_cost = ship_data["shipping_cost"]
+    # Shipping cost converted from destination hub native currency into requested margin currency
+    ship_data = get_shipping_quote(product["id"], dest_norm, is_express=False, quantity=quantity)
+    ship_native_cost = float(ship_data["shipping_cost"])
+    ship_native_currency = ship_data["currency"]
+    shipping_cost = convert_currency(ship_native_cost, ship_native_currency, curr)
+    freight_savings_converted = convert_currency(
+        float(ship_data.get("freight_savings_vs_cross_border", 0.0)),
+        ship_native_currency,
+        curr,
+    )
 
-    # Cost of Goods Sold (COGS)
+    # Cost of Goods Sold (COGS) — both components in `curr`
     total_cogs = round(total_production + shipping_cost, 2)
 
-    # Platform Fees
-    total_revenue = round(retail_price * quantity, 2)
-    ch = channel.lower()
+    # Platform Fees (converted fixed fee component from USD reference when needed)
+    total_revenue = round(float(retail_price) * quantity, 2)
+    ch = str(channel or "etsy").strip().lower()
 
     if ch == "etsy":
-        # Etsy: 6.5% transaction + 3% + 0.25 payment + 0.20 listing
-        txn = total_revenue * 0.065
-        proc = (total_revenue * 0.03) + 0.25
-        listing = 0.20
-        total_fees = round(txn + proc + listing, 2)
+        # Etsy: 6.5% transaction + 3.0% payment processing + $0.25 payment fixed + $0.20 listing fee
+        fixed_fee = convert_currency(0.45, "USD", curr)
+        total_fees = round((total_revenue * 0.095) + fixed_fee, 2)
+        keep_factor = 0.905
     elif ch == "shopify":
-        # Shopify: 2.9% + 0.30
-        total_fees = round((total_revenue * 0.029) + 0.30, 2)
+        # Shopify Payments: 2.9% + $0.30 card processing
+        fixed_fee = convert_currency(0.30, "USD", curr)
+        total_fees = round((total_revenue * 0.029) + fixed_fee, 2)
+        keep_factor = 0.971
     else:
-        # Direct / Web3 / Solana: ~0.30 fixed gas/rail
-        total_fees = round((total_revenue * 0.029) + 0.30, 2)
+        # Direct Checkout (Stripe standard card processing): 2.9% + $0.30
+        fixed_fee = convert_currency(0.30, "USD", curr)
+        total_fees = round((total_revenue * 0.029) + fixed_fee, 2)
+        keep_factor = 0.971
 
     total_expenses = round(total_cogs + total_fees, 2)
     net_profit = round(total_revenue - total_expenses, 2)
     margin_pct = round((net_profit / total_revenue) * 100, 1) if total_revenue > 0 else 0.0
 
     # Break-even price
-    if ch == "etsy":
-        break_even_total = (total_cogs + 0.45) / 0.905
-    else:
-        break_even_total = (total_cogs + 0.30) / 0.971
+    break_even_total = (total_cogs + fixed_fee) / keep_factor
     break_even_unit = round(break_even_total / quantity, 2)
 
     # Recommended Pricing Tiers
@@ -77,24 +99,29 @@ def calculate_margins(
 
     return {
         "product_id": product["id"],
+        "product_uid": product["product_uid"],
         "product_title": product["title"],
         "category": product["category"],
         "currency": curr,
-        "channel": channel.upper(),
-        "destination_country": destination_country.upper(),
+        "channel": ch.upper(),
+        "destination_country": dest_norm,
         "quantity": quantity,
-        "retail_price_unit": retail_price,
+        "retail_price_unit": float(retail_price),
         "total_revenue": total_revenue,
         "base_production_cost": total_production,
         "shipping_cost": shipping_cost,
+        "shipping_cost_native": ship_native_cost,
+        "shipping_currency_native": ship_native_currency,
         "is_local_production": ship_data["is_local_production"],
+        "production_hub": ship_data["production_hub"],
+        "carrier": ship_data["carrier"],
         "total_cogs": total_cogs,
         "platform_fees": total_fees,
         "total_expenses": total_expenses,
         "net_profit": net_profit,
         "profit_margin_pct": margin_pct,
         "break_even_price": break_even_unit,
-        "freight_savings": ship_data.get("freight_savings_vs_cross_border", 0.0),
+        "freight_savings": freight_savings_converted,
         "recommended_pricing": {
             "tier_30_pct": rec_30,
             "tier_50_pct": rec_50,
@@ -107,7 +134,8 @@ def calculate_multi_channel_margins(
     product_id: Any,
     retail_price: float,
     currency: str = "USD",
-    destination_country: str = "US"
+    destination_country: str = "US",
+    quantity: int = 1
 ) -> Dict[str, Any]:
     """Compare Etsy, Shopify, and Direct channels for a Gelato product."""
     product = get_product(product_id)
@@ -123,20 +151,24 @@ def calculate_multi_channel_margins(
             retail_price=retail_price,
             currency=currency,
             channel=ch,
-            destination_country=destination_country
+            destination_country=destination_country,
+            quantity=quantity,
         )
 
+    dest_norm = normalize_country_code(destination_country)
     return {
         "product": {
             "id": product["id"],
+            "product_uid": product["product_uid"],
             "title": product["title"],
             "category": product["category"],
             "base_cost_usd": product["base_cost_usd"],
             "base_cost_eur": product["base_cost_eur"],
             "base_cost_gbp": product["base_cost_gbp"]
         },
-        "retail_price": retail_price,
-        "currency": currency.upper(),
-        "destination_country": destination_country.upper(),
+        "retail_price": float(retail_price),
+        "currency": str(currency or "USD").strip().upper(),
+        "destination_country": dest_norm,
+        "quantity": quantity,
         "channels": results
     }

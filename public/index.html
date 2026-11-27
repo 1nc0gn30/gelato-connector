@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gelato Connector — Autonomous Localized Multi-Country Print-on-Demand Router</title>
-  <meta name="description" content="Autonomous zero-dependency Gelato Open API v2 connector, multi-country print routing optimizer, multi-currency margin engine, and Antigravity MCP suite.">
+  <title>Gelato Connector v2.6.0 — Local 10-Hub Print-on-Demand Router &amp; Order API v4 Studio</title>
+  <meta name="description" content="Zero-dependency Gelato Product v3 and Order v4 API connector, 10-hub local print routing optimizer, FX-safe multi-currency margin calculator, 300-DPI bleed auditor, and 6-tool Antigravity MCP suite.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon.png">
   <link rel="apple-touch-icon" href="/assets/icon.png">
   <link rel="canonical" href="https://gelato.nullai.tech/">
 
   <!-- OpenGraph Meta Tags -->
-  <meta property="og:title" content="Gelato Connector — Localized Multi-Country Print-on-Demand Router">
-  <meta property="og:description" content="Autonomous zero-dependency Gelato Open API connector, multi-country routing, and multi-currency margin engine.">
+  <meta property="og:title" content="Gelato Connector v2.6.0 — Local 10-Hub POD Router &amp; Order v4 Studio">
+  <meta property="og:description" content="Zero-dependency Gelato Product v3 &amp; Order v4 API connector, 10 bundled local hubs, FX-safe multi-currency margin engine, 300-DPI bleed auditor, and 6 MCP tools.">
   <meta property="og:url" content="https://gelato.nullai.tech/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://gelato.nullai.tech/assets/banner.png">
+  <meta property="og:image" content="https://gelato.nullai.tech/og-image.png">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Gelato Connector — Localized Multi-Country Print-on-Demand Router">
-  <meta name="twitter:description" content="Unified Gelato Open API v2 client, multi-country routing optimizer, and Antigravity MCP suite. 100% Python standard library.">
-  <meta name="twitter:image" content="https://gelato.nullai.tech/assets/banner.png">
+  <meta name="twitter:title" content="Gelato Connector v2.6.0 — Local 10-Hub POD Router &amp; Order v4 Studio">
+  <meta name="twitter:description" content="Zero-dependency Gelato Product v3 &amp; Order v4 API client, 10-hub router, FX-safe margin engine, 300-DPI auditor, and 6-tool MCP suite.">
+  <meta name="twitter:image" content="https://gelato.nullai.tech/og-image.png">
 
   <!-- AEO & SEO Schema.org Graph -->
   <script type="application/ld+json">
@@ -34,6 +33,7 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "Gelato Connector",
+        "softwareVersion": "2.6.0",
         "url": "https://gelato.nullai.tech/",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Linux, macOS, Windows",
@@ -60,26 +60,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is Gelato Connector and how does localized print-on-demand work?",
+            "name": "What is Gelato Connector and how many local print hubs are bundled?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Gelato Connector is an autonomous zero-dependency bridge to the Gelato Open API v2. When an order is placed, Gelato routes production to the nearest local print facility across 32 countries (e.g. US, Germany, UK, Australia), eliminating customs duties, slashing cross-border freight costs, and cutting carbon emissions by up to 67%."
+              "text": "Gelato Connector v2.6.0 is a zero-dependency Python 3.10+ and browser workstation for the Gelato Product v3 and Order v4 APIs. It models 7 curated print products across 10 bundled local production hubs (US, CA, UK/GB, DE, FR, IT, ES, NL, AU, JP) with FX-converted shipping and margin math, 300-DPI bleed auditing, safe draft Order v4 JSON synthesis, and 6 stdio MCP tools."
             }
           },
           {
             "@type": "Question",
-            "name": "What products are available through Gelato Connector?",
+            "name": "How does Gelato Connector handle multi-currency shipping and SSRF protection?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Gelato specializes in museum-grade acrylic glass prints, brushed aluminum Dibond wall art, wooden framed canvas wraps, Stanley/Stella organic cotton garments, ceramic and enamel mugs, and hardcover photo journals."
+              "text": "Destination hub shipping costs (including JPY, CAD, AUD, EUR, GBP, and USD) are converted into the chosen margin currency before calculating COGS, profit, and freight savings. Order API v4 payloads default to orderType 'draft', emit real Gelato v4 productUid values, and block non-HTTPS, loopback, file://, and private/IMDS artwork URLs."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Gelato Connector require external pip libraries or cloud dependencies, and how can I support it?",
+            "name": "Is Gelato Connector free and open-access?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Built 100% on the Python 3.10+ standard library with zero external pip packages, it runs completely locally on port 8116 and is 100% free and open access with zero paywalls. Optional support is available via Stripe (https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) or Solana Tip (GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK)."
+              "text": "Yes. Built 100% on the Python standard library with zero external pip dependencies, Gelato Connector runs locally on 127.0.0.1:8116 under the MIT license with zero paywalls. Optional support is available via Stripe Buy Us a Coffee or Solana tips."
             }
           }
         ]
@@ -88,182 +88,201 @@
   }
   </script>
 
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qTheme = params.get("theme");
+        var isEmbed = params.get("embed") === "1";
+        if (isEmbed) document.documentElement.classList.add("is-embedded");
+        var stored = localStorage.getItem("gelato-connector-theme");
+        var pref = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        var theme = (qTheme === "light" || qTheme === "dark") ? qTheme : ((stored === "light" || stored === "dark") ? stored : pref);
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/wave.css">
   <link rel="stylesheet" href="/wave-states.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<div id="zoth-coffee-support-bar" style="background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(212,175,55,0.14)); border-bottom: 1px solid rgba(212,175,55,0.35); padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; z-index: 9999;">
-  <span style="color: #10B981; font-weight: 800;">✦ 100% FREE &amp; OPEN-SOURCE WORKSTATION</span>
-  <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">☕ Buy Us a Coffee (Stripe)</a>
-  <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">◎ Solana Tip</a>
-</div>
-
-
   <div class="container">
-    
+
     <!-- HEADER & STATUS -->
     <header class="header">
       <div class="brand-wrap">
-        <img src="assets/icon.png" alt="Gelato Connector Localized Routing Diamond Logo" width="32" height="32" class="brand-icon">
-        <h1 class="brand-title">
-          GELATO CONNECTOR
-          <span class="brand-version">v2.5 SOVEREIGN</span>
-        </h1>
+        <img src="/assets/icon.png" alt="Gelato Connector Local Logistics Globe Icon" width="44" height="44" class="brand-icon">
+        <div>
+          <h1 class="brand-title">
+            <span>GELATO CONNECTOR</span>
+            <span class="brand-version">v2.6.0</span>
+          </h1>
+          <p class="brand-sub">Gelato Product v3 &amp; Order v4 API &middot; Loopback :8116</p>
+        </div>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-        <div class="status-badge">
-          <span class="status-dot"></span> 32 LOCAL HUBS ACTIVE
+      <div class="header-controls">
+        <div id="daemonStatusBadge" class="status-badge" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="daemonStatusText">10 BUNDLED LOCAL HUBS</span>
         </div>
-        <span id="openAccessBadge" class="brand-version" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.35); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700;">
-          ✦ 100% OPEN ACCESS
-        </span>
+        <span id="openAccessBadge" class="open-badge">MIT OPEN ACCESS</span>
+        <button id="themeToggleBtn" type="button" class="btn btn-outline theme-toggle-btn" aria-label="Toggle light and dark theme">
+          <span id="themeToggleIcon" aria-hidden="true">&#9788;</span>
+          <span id="themeToggleLabel">Light Mode</span>
+        </button>
       </div>
     </header>
 
     <!-- MAIN COCKPIT -->
     <main>
-      
+
       <!-- BENTO METRICS -->
       <section class="bento-grid" aria-label="Gelato Global Routing Metrics">
         <div class="card col-3">
           <div class="card-header">
-            <span class="card-title">
-              <span class="card-title-icon">▣</span> Museum Wall Art
-            </span>
+            <span class="card-title"><span class="card-title-icon" aria-hidden="true">&#9635;</span> Bundled Catalog</span>
           </div>
           <div class="metric-box">
-            <div class="metric-val val-azure">7 Curated</div>
-            <div class="metric-sub">Acrylic, Aluminum & Wood Canvas</div>
+            <div id="metricProducts" class="metric-val val-azure">7 Products</div>
+            <div class="metric-sub">Acrylic, Aluminum, Canvas, Tee, Mugs, Journal</div>
           </div>
         </div>
 
         <div class="card col-3">
           <div class="card-header">
-            <span class="card-title">
-              <span class="card-title-icon">◎</span> Local Print Hubs
-            </span>
+            <span class="card-title"><span class="card-title-icon" aria-hidden="true">&#9678;</span> Bundled Hubs</span>
           </div>
           <div class="metric-box">
-            <div class="metric-val val-cyan">32 Countries</div>
-            <div class="metric-sub">US, UK, DE, FR, CA, AU & JP</div>
+            <div id="metricHubs" class="metric-val val-cyan">10 Local Hubs</div>
+            <div class="metric-sub">US, CA, UK, DE, FR, IT, ES, NL, AU &amp; JP</div>
           </div>
         </div>
 
         <div class="card col-3">
           <div class="card-header">
-            <span class="card-title">
-              <span class="card-title-icon">✦</span> Carbon Cut
-            </span>
+            <span class="card-title"><span class="card-title-icon" aria-hidden="true">&#10022;</span> Local Carbon Cut</span>
           </div>
           <div class="metric-box">
-            <div class="metric-val val-emerald">-67% CO₂</div>
-            <div class="metric-sub">Zero Cross-Border Airfreight</div>
+            <div class="metric-val val-emerald">-67% CO&#8322;</div>
+            <div class="metric-sub">Domestic Ground vs Airfreight</div>
           </div>
         </div>
 
         <div class="card col-3">
           <div class="card-header">
-            <span class="card-title">
-              <span class="card-title-icon">◈</span> MCP Suite
-            </span>
+            <span class="card-title"><span class="card-title-icon" aria-hidden="true">&#9672;</span> MCP Stdio Suite</span>
           </div>
           <div class="metric-box">
-            <div class="metric-val val-gold">6 Tools</div>
-            <div class="metric-sub">Antigravity Stdio Active</div>
+            <div id="metricMcp" class="metric-val val-gold">6 Tools</div>
+            <div id="metricApiMode" class="metric-sub">Offline Reference Mode (Set GELATO_API_KEY)</div>
           </div>
         </div>
       </section>
 
       <!-- INTERACTIVE TOOL 1: MULTI-CURRENCY MARGIN & LOCAL ROUTING CALCULATOR -->
-      <section class="card col-12" style="margin-bottom: 2rem;" aria-label="Interactive Profit & Margin Simulator">
+      <section class="card col-12 section-gap" aria-label="Interactive Profit and Margin Simulator">
         <div class="card-header">
           <h2 class="card-title">
-            <span class="card-title-icon">⚡</span> Multi-Currency Margin & Localized Delivery Engine
+            <span class="card-title-icon" aria-hidden="true">&#9889;</span> FX-Safe Multi-Currency Margin &amp; Local Delivery Engine
           </h2>
-          <span style="font-size: 0.8rem; color: var(--text-muted);">
-            Zero Fake Work • True 32-Country Domestic Routing
+          <span id="marginSourceTag" class="section-meta">
+            Live :8116 API + In-Browser FX Parity
           </span>
         </div>
 
-        <div class="bento-grid" style="margin-bottom: 0;">
+        <div class="bento-grid inner-grid">
           <div class="col-6">
             <div class="form-group">
               <label for="prodSelect" class="form-label">Select Gelato Product:</label>
               <select id="prodSelect" class="form-control text-mono">
-                <option value="acrylic_print_16x24">Acrylic Glass Print 16x24 ($29.50 / €27.20 / £23.40)</option>
-                <option value="aluminum_print_16x24">Brushed Aluminum Dibond Print 16x24 ($26.80 / €24.90 / £21.20)</option>
-                <option value="wooden_framed_canvas_16x24">Framed Wooden Canvas Wrap 16x24 ($24.20 / €22.50 / £19.30)</option>
-                <option value="stanley_stella_organic_tee">Stanley/Stella Organic Cotton Tee ($12.40 / €10.90 / £9.50)</option>
-                <option value="ceramic_mug_15oz">Large Ceramic Accent Mug 15oz ($5.95 / €5.40 / £4.60)</option>
-                <option value="enamel_campfire_mug">Vintage Enamel Campfire Mug 12oz ($7.40 / €6.80 / £5.80)</option>
-                <option value="hardcover_photo_journal">Hardcover Matte Photo Journal A5 ($8.90 / €8.10 / £6.90)</option>
+                <option value="acrylic_print_16x24">Acrylic Glass Print 16x24 ($29.50 / &euro;27.20 / &pound;23.40)</option>
+                <option value="aluminum_print_16x24">Brushed Aluminum Dibond 16x24 ($26.80 / &euro;24.90 / &pound;21.20)</option>
+                <option value="wooden_framed_canvas_16x24">Framed Wooden Canvas Wrap 16x24 ($24.20 / &euro;22.50 / &pound;19.30)</option>
+                <option value="stanley_stella_organic_tee">Stanley/Stella Organic Tee ($12.40 / &euro;10.90 / &pound;9.50)</option>
+                <option value="ceramic_mug_15oz">Large Ceramic Accent Mug 15oz ($5.95 / &euro;5.40 / &pound;4.60)</option>
+                <option value="enamel_campfire_mug">Vintage Enamel Campfire Mug 12oz ($7.40 / &euro;6.80 / &pound;5.80)</option>
+                <option value="hardcover_photo_journal">Hardcover Matte Photo Journal A5 ($8.90 / &euro;8.10 / &pound;6.90)</option>
               </select>
             </div>
 
-            <div style="display: flex; gap: 1rem;">
-              <div class="form-group" style="flex: 1;">
+            <div class="form-row">
+              <div class="form-group flex-1">
                 <label for="currencySelect" class="form-label">Pricing Currency:</label>
                 <select id="currencySelect" class="form-control text-mono">
                   <option value="USD">USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="GBP">GBP (£)</option>
+                  <option value="EUR">EUR (&euro;)</option>
+                  <option value="GBP">GBP (&pound;)</option>
+                  <option value="CAD">CAD (C$)</option>
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="JPY">JPY (&yen;)</option>
                 </select>
               </div>
 
-              <div class="form-group" style="flex: 1;">
-                <label for="countrySelect" class="form-label">Customer Country:</label>
+              <div class="form-group flex-1">
+                <label for="countrySelect" class="form-label">Destination Country:</label>
                 <select id="countrySelect" class="form-control text-mono">
-                  <option value="US">United States (Domestic)</option>
-                  <option value="DE">Germany (Domestic EU)</option>
-                  <option value="UK">United Kingdom (Domestic)</option>
-                  <option value="CA">Canada (Domestic)</option>
-                  <option value="AU">Australia (Domestic)</option>
-                  <option value="FR">France (Domestic EU)</option>
-                  <option value="NL">Netherlands (Domestic EU)</option>
+                  <option value="US">US &middot; United States</option>
+                  <option value="DE">DE &middot; Germany</option>
+                  <option value="UK">UK &middot; United Kingdom</option>
+                  <option value="FR">FR &middot; France</option>
+                  <option value="IT">IT &middot; Italy</option>
+                  <option value="ES">ES &middot; Spain</option>
+                  <option value="NL">NL &middot; Netherlands</option>
+                  <option value="CA">CA &middot; Canada</option>
+                  <option value="AU">AU &middot; Australia</option>
+                  <option value="JP">JP &middot; Japan</option>
                 </select>
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="retailPrice" class="form-label">Retail Selling Price:</label>
-              <input type="number" id="retailPrice" class="form-control text-mono" value="68.00" step="1.00" min="5">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="retailPrice" class="form-label">Retail Selling Price:</label>
+                <input type="number" id="retailPrice" class="form-control text-mono" value="68.00" step="1.00" min="1">
+              </div>
+              <div class="form-group qty-field">
+                <label for="orderQuantity" class="form-label">Qty:</label>
+                <input type="number" id="orderQuantity" class="form-control text-mono" value="1" step="1" min="1" max="100">
+              </div>
             </div>
 
-            <div style="margin-top: 1rem; padding: 0.85rem; background: var(--bg-card-subtle); border-radius: 8px; border: 1px solid var(--border-subtle);">
-              <div style="font-weight: 700; color: var(--azure); font-size: 0.88rem; display: flex; align-items: center; gap: 0.4rem;">
-                <span>✦ Routing Result:</span> <span id="routingHubName" style="color: #FFF;">Domestic United States Hub</span>
+            <div class="routing-summary-box">
+              <div class="routing-summary-head">
+                <span class="val-azure">Routing Result:</span>
+                <strong id="routingHubName" class="text-strong">Domestic United States Print Facility</strong>
               </div>
-              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">
-                Carrier: <strong id="routingCarrier" class="text-mono" style="color:var(--cyan);">USPS / FedEx Ground</strong> • Avg Lead: <strong id="routingLead" class="text-mono" style="color:var(--emerald);">2.2 Days</strong><br>
-                Cross-Border Savings: <strong id="customsSavings" class="text-mono" style="color:var(--gold);">$14.50 Saved (0 Customs Delay)</strong>
+              <div class="routing-summary-meta">
+                Carrier: <strong id="routingCarrier" class="text-mono val-cyan">USPS / FedEx Ground</strong> &middot;
+                Transit: <strong id="routingLead" class="text-mono val-emerald">2-4 business days</strong><br>
+                Freight Savings vs Cross-Border: <strong id="customsSavings" class="text-mono val-gold">$12.00 Saved (0 Customs Delay)</strong>
               </div>
             </div>
           </div>
 
           <div class="col-6">
             <div class="margin-gauge-wrap">
-              <div>
-                <div class="gauge-label">Net Profit Margin</div>
-                <div id="heroMargin" class="gauge-val">53.2%</div>
-                <div id="heroProfit" style="font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: #FFFFFF; margin-top: 0.25rem;">$31.73</div>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Net Profit per Sale</div>
+              <div class="gauge-primary">
+                <div class="gauge-label">Shopify / Direct Margin</div>
+                <div id="heroMargin" class="gauge-val">46.7%</div>
+                <div id="heroProfit" class="hero-profit-val">$31.73</div>
+                <div class="metric-sub">Net Profit per Order</div>
+                <div class="metric-sub" style="margin-top: 0.45rem;">
+                  Break-even: <strong id="heroBreakEven" class="text-mono val-gold">$35.32</strong>
+                </div>
               </div>
 
-              <div style="border-left: 1px solid var(--border-subtle); padding-left: 1.5rem;">
-                <div style="font-size: 0.82rem; margin-bottom: 0.4rem;">Base Production: <strong id="heroBaseCost" class="text-mono" style="color:var(--gold);">$29.50</strong></div>
-                <div style="font-size: 0.82rem; margin-bottom: 0.4rem;">Local Shipping: <strong class="text-mono" style="color:#FFF;">$4.50</strong></div>
-                <div style="font-size: 0.82rem; margin-bottom: 0.4rem;">Total COGS: <strong id="heroCogs" class="text-mono" style="color:var(--ruby);">$34.00</strong></div>
-                <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 0.6rem 0;">
-                <div style="font-size: 0.8rem; color: var(--text-muted);">
-                  Etsy Net: <strong id="outEtsyProfit" class="text-mono" style="color:var(--azure);">$27.09</strong> (<span id="outEtsyMargin">39.8%</span>)<br>
-                  Shopify Net: <strong id="outShopifyProfit" class="text-mono" style="color:var(--azure);">$31.73</strong> (<span id="outShopifyMargin">46.7%</span>)<br>
-                  Direct Net: <strong id="outDirectProfit" class="text-mono" style="color:var(--azure);">$33.70</strong> (<span id="outDirectMargin">49.6%</span>)
+              <div class="gauge-breakdown">
+                <div class="breakdown-line">Base Production: <strong id="heroBaseCost" class="text-mono val-gold">$29.50</strong></div>
+                <div class="breakdown-line">Shipping (FX-Adjusted): <strong id="heroShipCost" class="text-mono text-strong">$4.50</strong></div>
+                <div class="breakdown-line">Total COGS: <strong id="heroCogs" class="text-mono val-ruby">$34.00</strong></div>
+                <hr class="subtle-hr">
+                <div class="channel-lines">
+                  <div>Etsy Net (9.5% + $0.45): <strong id="outEtsyProfit" class="text-mono val-azure">$27.09</strong> (<span id="outEtsyMargin">39.8%</span>)</div>
+                  <div>Shopify Net (2.9% + $0.30): <strong id="outShopifyProfit" class="text-mono val-azure">$31.73</strong> (<span id="outShopifyMargin">46.7%</span>)</div>
+                  <div>Direct Stripe (2.9% + $0.30): <strong id="outDirectProfit" class="text-mono val-azure">$31.73</strong> (<span id="outDirectMargin">46.7%</span>)</div>
                 </div>
               </div>
             </div>
@@ -272,86 +291,83 @@
       </section>
 
       <!-- INTERACTIVE TOOL 2: ARTWORK DPI & BLEED AUDITOR -->
-      <section class="card col-12" style="margin-bottom: 2rem;" aria-label="Artwork DPI and Bleed Auditor">
+      <section class="card col-12 section-gap" aria-label="Artwork DPI and Bleed Auditor">
         <div class="card-header">
           <h2 class="card-title">
-            <span class="card-title-icon">◎</span> Gelato Museum Print DPI & Bleed Auditor
+            <span class="card-title-icon" aria-hidden="true">&#9678;</span> Print Resolution (300-DPI) &amp; Bleed Spec Auditor
           </h2>
-          <span style="font-size: 0.8rem; color: var(--text-muted);">
-            Instant Client-Side Image Analysis • 300+ DPI Guarantee
+          <span class="section-meta">
+            Client-Side Dimension Parser + Live /api/audit
           </span>
         </div>
 
-        <div class="bento-grid">
+        <div class="bento-grid inner-grid">
           <div class="col-6">
             <div class="form-group">
               <label for="auditProdSelect" class="form-label">Target Substrate:</label>
               <select id="auditProdSelect" class="form-control text-mono">
-                <option value="acrylic_print_16x24">Acrylic Glass Print 16x24 (4800 × 7200 px @ 300 DPI, 3mm Bleed)</option>
-                <option value="aluminum_print_16x24">Brushed Aluminum Dibond 16x24 (4800 × 7200 px @ 300 DPI, 3mm Bleed)</option>
-                <option value="wooden_framed_canvas_16x24">Framed Wood Canvas 16x24 (5100 × 7500 px @ 300 DPI, 5mm Bleed)</option>
-                <option value="stanley_stella_organic_tee">Stanley/Stella Organic Cotton Tee (4000 × 4800 px)</option>
-                <option value="ceramic_mug_15oz">Accent Ceramic Mug 15oz (2850 × 1200 px)</option>
-                <option value="enamel_campfire_mug">Enamel Campfire Mug (2500 × 950 px)</option>
-                <option value="hardcover_photo_journal">Hardcover Photo Journal A5 (3700 × 2600 px)</option>
+                <option value="acrylic_print_16x24">Acrylic Glass Print 16x24 (4800 &times; 7200 px, 3mm Bleed)</option>
+                <option value="aluminum_print_16x24">Brushed Aluminum Dibond 16x24 (4800 &times; 7200 px, 3mm Bleed)</option>
+                <option value="wooden_framed_canvas_16x24">Framed Wood Canvas 16x24 (5100 &times; 7500 px, 5mm Bleed)</option>
+                <option value="stanley_stella_organic_tee">Stanley/Stella Organic Tee (4000 &times; 4800 px, 0mm DTG)</option>
+                <option value="ceramic_mug_15oz">Accent Ceramic Mug 15oz (2850 &times; 1200 px, 2mm Bleed)</option>
+                <option value="enamel_campfire_mug">Enamel Campfire Mug 12oz (2500 &times; 950 px, 2mm Bleed)</option>
+                <option value="hardcover_photo_journal">Hardcover Photo Journal A5 (3700 &times; 2600 px, 4mm Bleed)</option>
               </select>
             </div>
 
-            <!-- Drag and Drop Dropzone -->
             <div id="artworkDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload artwork for instant DPI and bleed inspection">
               <input type="file" id="artworkFileInput" accept="image/*" style="display: none;">
-              <div style="font-size: 1.75rem; margin-bottom: 0.35rem;">▣</div>
-              <strong id="dropzoneText" style="color: var(--azure); font-size: 0.95rem;">Drag & drop artwork here or click to browse</strong>
-              <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">
-                Instant in-browser dimension parser. Zero server upload latency.
+              <div class="dropzone-glyph" aria-hidden="true">&#9635;</div>
+              <strong id="dropzoneText" class="val-azure">Drop artwork here or click to inspect local file dimensions</strong>
+              <div class="metric-sub" style="margin-top: 0.25rem;">
+                Local browser inspection. Zero external file uploads.
               </div>
             </div>
 
-            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-              <div class="form-group" style="flex: 1;">
+            <div class="form-row" style="margin-top: 1rem;">
+              <div class="form-group flex-1">
                 <label for="artWidth" class="form-label">Width (px):</label>
-                <input type="number" id="artWidth" class="form-control text-mono" value="4800" step="100">
+                <input type="number" id="artWidth" class="form-control text-mono" value="4800" min="1" step="1">
               </div>
-              <div class="form-group" style="flex: 1;">
+              <div class="form-group flex-1">
                 <label for="artHeight" class="form-label">Height (px):</label>
-                <input type="number" id="artHeight" class="form-control text-mono" value="7200" step="100">
+                <input type="number" id="artHeight" class="form-control text-mono" value="7200" min="1" step="1">
               </div>
             </div>
           </div>
 
           <div class="col-6">
-            <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.25rem; height: 100%;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div class="audit-result-box">
+              <div class="audit-head-row">
                 <div>
                   <div class="gauge-label">Effective Print Resolution</div>
                   <div id="effectiveDpiBadge" class="metric-val val-azure">300 DPI</div>
                 </div>
-                <div style="text-align: right;">
-                  <div class="gauge-label">Target Substrate Area</div>
-                  <div id="targetAreaDisplay" class="text-mono" style="font-size: 0.88rem; color: #FFF;">4800 × 7200 px @ 300 DPI (3mm Bleed)</div>
+                <div class="audit-target-meta">
+                  <div class="gauge-label">Target Print Spec</div>
+                  <div id="targetAreaDisplay" class="text-mono text-strong">4800 &times; 7200 px @ 300 DPI (3mm Bleed)</div>
                 </div>
               </div>
 
-              <div id="qualityGradeText" style="font-weight: 700; color: var(--azure); font-size: 0.9rem; margin-bottom: 0.75rem;">
-                EXCELLENT — Museum Grade Gallery Standard
+              <div id="qualityGradeText" class="audit-grade val-azure">
+                EXCELLENT &mdash; Gallery Print Standard
               </div>
 
-              <ul id="auditFeedback" style="list-style-type: none; padding-left: 0; border-top: 1px solid var(--border-subtle); padding-top: 0.75rem;">
-                <!-- Dynamically generated audit feedback items -->
-              </ul>
+              <ul id="auditFeedback" class="audit-feedback-list"></ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- INTERACTIVE TOOL 3: LOCALIZED 32-COUNTRY HUBS MATRIX -->
-      <section class="card col-12" style="margin-bottom: 2rem;" aria-label="Localized Print Hubs Matrix">
+      <!-- INTERACTIVE TOOL 3: LOCALIZED 10-HUB MATRIX -->
+      <section class="card col-12 section-gap" aria-label="Bundled Local Print Hubs Matrix">
         <div class="card-header">
           <h2 class="card-title">
-            <span class="card-title-icon">◎</span> Local Manufacturing Hubs & Carrier Matrix
+            <span class="card-title-icon" aria-hidden="true">&#9678;</span> 10 Bundled Local Production Hubs &amp; Carrier Matrix
           </h2>
-          <button id="btn-export-hubs" type="button" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.65rem; font-size: 0.78rem;" onclick="runAction('export_hubs')">
-            ↓ Export Hubs CSV
+          <button id="btn-export-hubs" type="button" class="btn btn-outline" onclick="runAction('export_hubs')">
+            &darr; Export Hubs CSV
           </button>
         </div>
 
@@ -366,117 +382,100 @@
                 <th>Base Domestic Shipping</th>
               </tr>
             </thead>
-            <tbody id="hubsTbody">
-              <!-- Rendered dynamically from LOCAL_HUBS -->
-            </tbody>
+            <tbody id="hubsTbody"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- TOOL 4: GELATO ORDER PAYLOAD GENERATOR -->
-      <section class="card col-12" style="margin-bottom: 2rem;" aria-label="Gelato Order Payload Generator">
+      <!-- INTERACTIVE TOOL 4: GELATO ORDER API v4 PAYLOAD GENERATOR -->
+      <section class="card col-12 section-gap" aria-label="Gelato Order API v4 Payload Generator">
         <div class="card-header">
           <h2 class="card-title">
-            <span class="card-title-icon">▣</span> Schema-Valid Gelato API v2 Order Payload Generator
+            <span class="card-title-icon" aria-hidden="true">&#9635;</span> Gelato Order API v4 Payload Builder (Draft Default + SSRF Guard)
           </h2>
-          <div style="display: flex; gap: 0.5rem;">
-            <button id="btn-copy-payload" type="button" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.65rem; font-size: 0.78rem;" onclick="runAction('copy_payload')">
-              ✦ Copy Payload
+          <div class="btn-group">
+            <button id="btn-copy-payload" type="button" class="btn btn-outline" onclick="runAction('copy_payload')">
+              Copy Payload JSON
+            </button>
+            <button id="btn-global-router" type="button" class="btn btn-outline" onclick="runAction('global_router')">
+              Export Dispatch Bundle
             </button>
           </div>
         </div>
 
-        <div class="bento-grid" style="margin-bottom: 0;">
+        <div class="bento-grid inner-grid">
           <div class="col-5">
             <form id="payloadForm">
               <div class="form-group">
-                <label for="payloadTitle" class="form-label">Product / Artwork Title:</label>
-                <input type="text" id="payloadTitle" class="form-control" value="Sovereign Botanical Wildflower Impression">
+                <label for="payloadTitle" class="form-label">Artwork / Product Title:</label>
+                <input type="text" id="payloadTitle" class="form-control" value="Botanical Wildflower Archival Print">
               </div>
               <div class="form-group">
-                <label for="payloadArtworkUrl" class="form-label">High-Res Master Image URL (300 DPI):</label>
+                <label for="payloadArtworkUrl" class="form-label">Public HTTPS Artwork URL (300 DPI):</label>
                 <input type="url" id="payloadArtworkUrl" class="form-control text-mono" value="https://example.com/botanical-master-300dpi.png">
               </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-                <span>⚡ Regenerate Order Payload</span>
+              <div class="form-group">
+                <label for="payloadOrderType" class="form-label">Order Mode (Safe Draft Default):</label>
+                <select id="payloadOrderType" class="form-control text-mono">
+                  <option value="draft" selected>draft (Recommended &mdash; Safe Preview)</option>
+                  <option value="order">order (Live Fulfillment Dispatch)</option>
+                </select>
+              </div>
+              <div id="payloadErrorBanner" class="inline-error" role="alert" hidden></div>
+              <button type="submit" class="btn btn-primary full-width">
+                Regenerate Order API v4 Payload
               </button>
             </form>
           </div>
 
           <div class="col-7">
-            <label class="form-label">Validated Gelato API v2 Order Payload:</label>
-            <pre id="payloadOutput" class="stream-box" style="height: 240px; color: #00A3E0; white-space: pre-wrap;"></pre>
+            <div class="form-label">Validated POST https://order.gelatoapis.com/v4/orders Payload:</div>
+            <pre id="payloadOutput" class="stream-box" tabindex="0" aria-label="Generated Gelato Order API v4 JSON payload"></pre>
           </div>
         </div>
       </section>
 
-      <!-- Autonomous Multi-Country Dispatcher -->
-      <section class="card col-12" aria-labelledby="proTitle" style="margin-top: 1rem;">
+      <!-- INTERACTIVE TOOL 5: 6-TOOL MCP STDIO & SHOP STATUS PANEL -->
+      <section class="card col-12 section-gap" aria-label="MCP Tools and Gelato Shop API Status">
         <div class="card-header">
-          <h2 id="proTitle" class="card-title">
-            <span>★ Autonomous Global Smart Order Router & Webhook Dispatcher</span>
+          <h2 class="card-title">
+            <span class="card-title-icon" aria-hidden="true">&#9672;</span> 6 Stdio MCP Tools &amp; Gelato Product v3 API Status
           </h2>
-          <span class="founding-badge">100% OPEN ACCESS</span>
-        </div>
-
-        <div>
-          <div class="pro-features-grid">
-            <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border-subtle);">
-              <div style="font-weight: 700; color: var(--azure);">Planetary Geo-IP Routing Engine</div>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
-                Automatically assigns incoming Etsy and Shopify customer orders to the optimal local factory in 32 nations.
-              </div>
-            </div>
-            <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border-subtle);">
-              <div style="font-weight: 700; color: var(--gold);">VAT & Customs Duty Eliminator</div>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
-                Guarantees zero import fees for EU and UK buyers by fulfilling directly within European customs borders.
-              </div>
-            </div>
-            <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border-subtle);">
-              <div style="font-weight: 700; color: var(--emerald);">Live Multi-Store Webhook Dispatcher</div>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
-                Synchronizes order confirmations, package tracking numbers, and live fulfillment status across all channels.
-              </div>
-            </div>
-          </div>
-          <button id="btn-global-router" type="button" class="btn btn-primary" onclick="runAction('global_router')">
-            Download Complete Gelato Global Dispatch Bundle
+          <button id="btn-refresh-mcp" type="button" class="btn btn-outline" onclick="refreshMcpAndShop()">
+            Refresh Live :8116 Telemetry
           </button>
         </div>
+
+        <div id="shopStatusLine" class="routing-summary-box" style="margin-bottom: 1rem;">
+          <div class="routing-summary-head">
+            <span class="val-gold">Shop API Mode:</span>
+            <strong id="shopModeValue" class="text-strong">OFFLINE (Bundled Reference Data &mdash; Set GELATO_API_KEY for Live /v3/catalogs)</strong>
+          </div>
+          <div class="routing-summary-meta">
+            MCP Stdio Command: <code class="inline-code">gelato-connector mcp</code> &middot;
+            REST Discovery: <code class="inline-code">GET /api/mcp/tools</code>
+          </div>
+        </div>
+
+        <div id="mcpToolsGrid" class="mcp-grid"></div>
       </section>
 
     </main>
 
-    <!-- FOOTER -->
+    <!-- FOOTER (Single Support Strip + Canonical Attribution) -->
     <footer class="footer">
-      <div>
-        Engineered by Neal Frazier Tech (<a href="https://github.com/1nc0gn30/gelato-connector" target="_blank" rel="noopener">@1nc0gn30</a>) • <a href="https://nullai.tech" target="_blank" rel="noopener">NullAI Platform</a> • <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a> • Solana: <code>GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code>
+      <div class="footer-primary">
+        Engineered by Neal Frazier Tech (<a href="https://github.com/1nc0gn30/gelato-connector" target="_blank" rel="noopener noreferrer">@1nc0gn30</a>) &bull;
+        <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a>
       </div>
-      <div>
-        Direct: <a href="https://github.com/1nc0gn30/gelato-connector" target="_blank" rel="noopener">GitHub Repository</a> • Port 8116
+      <div class="footer-support">
+        <a class="support-pill-stripe" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">&#9749; Buy Us a Coffee</a>
+        <a class="support-pill-sol" href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">Solana Tip: <code>GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code></a>
       </div>
     </footer>
 
   </div>
 
   <script src="/gelato_app.js"></script>
-  
-
-  <script src="/sovereign_tutorial.js"></script>
-  <script>
-    window.addEventListener("DOMContentLoaded", function() {
-      if (window.createSovereignTutorial) {
-        window.createSovereignTutorial({
-          toolId: "gelato-connector",
-          toolName: "Gelato Connector",
-          tagline: "Gelato margin, shipping and order-payload workstation",
-          accentColor: "#06B6D4",
-          steps: [{"icon": "\ud83c\udf0d", "title": "Pick a Product & Destination", "desc": "Choose one of the 7 bundled reference products and a destination country. Destinations with a bundled Gelato hub (10 countries) are quoted as local production; others as cross-border."}, {"icon": "\ud83d\udcb1", "title": "Check Margins in Your Currency", "desc": "Set a retail price in USD, EUR or GBP to see net profit, margin and break-even for Etsy, Shopify and direct checkout."}, {"icon": "\ud83d\udce6", "title": "Audit Art & Export the Order", "desc": "Check artwork DPI against the product's print spec, then copy the Gelato order JSON or export the hub table as CSV. Live API calls need GELATO_API_KEY in the CLI/MCP server."}]
-        });
-      }
-    });
-  </script>
-
 </body>
 </html>

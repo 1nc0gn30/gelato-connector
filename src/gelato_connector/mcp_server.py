@@ -1,6 +1,6 @@
 """Antigravity MCP JSON-RPC 2.0 Server for Gelato Connector.
 
-Engineered by 1nc0gn30 (@1nc0gn30) • NullAI Platform.
+Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 100% Python Standard Library — Zero External Dependencies.
 """
 
@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional
 
 from . import __version__
 from .artwork_auditor import audit_artwork
-from .catalog import GELATO_PRODUCTS, get_product, search_catalog
+from .catalog import search_catalog
 from .client import GelatoClient
 from .margin_engine import calculate_margins
 from .shipping_engine import get_shipping_quote
@@ -20,7 +20,7 @@ from .shipping_engine import get_shipping_quote
 TOOLS: List[Dict[str, Any]] = [
     {
         "name": "gelato_search_catalog",
-        "description": "Search Gelato localized catalog (acrylic glass, brushed aluminum, framed canvas, organic tees, mugs, journals) by query or category.",
+        "description": "Search the 7-item bundled Gelato catalog (acrylic glass, brushed aluminum, framed canvas, organic tees, mugs, journals) with Gelato Order v4 product UIDs.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -31,55 +31,57 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "gelato_get_shipping_quote",
-        "description": "Calculate localized shipping rates, transit times, and duty savings across the 10 bundled hub countries (US, UK, DE, FR, IT, CA, AU, etc.).",
+        "description": "Calculate localized shipping rates, transit times, and FX-converted cross-border freight savings across the 10 bundled hub countries (US, CA, UK/GB, DE, FR, IT, ES, NL, AU, JP).",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "product_id": {"type": "string", "description": "Gelato product ID or slug (e.g. 'acrylic_print_16x24', 'stanley_stella_organic_tee')"},
-                "destination_country": {"type": "string", "description": "Two-letter country code ('US', 'DE', 'UK', 'FR', 'CA', 'AU')", "default": "US"},
+                "destination_country": {"type": "string", "description": "Two-letter country code ('US', 'DE', 'UK', 'GB', 'FR', 'IT', 'ES', 'NL', 'CA', 'AU', 'JP')", "default": "US"},
                 "is_express": {"type": "boolean", "description": "Request express courier shipping", "default": False},
-                "quantity": {"type": "integer", "description": "Order quantity", "default": 1}
+                "quantity": {"type": "integer", "description": "Order quantity (>= 1)", "default": 1}
             },
             "required": ["product_id"]
         }
     },
     {
         "name": "gelato_calculate_margins",
-        "description": "Calculate production costs, shipping, platform fees (Etsy/Shopify), net margins, and break-even prices in USD, EUR, or GBP.",
+        "description": "Calculate FX-converted production costs, localized shipping, platform fees (Etsy/Shopify/Direct), net margins, and break-even prices in USD, EUR, GBP, CAD, AUD, or JPY.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "product_id": {"type": "string", "description": "Gelato product ID or slug"},
                 "retail_price": {"type": "number", "description": "Intended retail price"},
-                "currency": {"type": "string", "description": "Currency code ('USD', 'EUR', 'GBP')", "default": "USD"},
+                "currency": {"type": "string", "description": "Currency code ('USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY')", "default": "USD"},
                 "channel": {"type": "string", "description": "Sales channel ('etsy', 'shopify', 'direct')", "default": "etsy"},
                 "destination_country": {"type": "string", "description": "Country code for localized production", "default": "US"},
-                "quantity": {"type": "integer", "description": "Order quantity", "default": 1}
+                "quantity": {"type": "integer", "description": "Order quantity (>= 1)", "default": 1}
             },
             "required": ["product_id", "retail_price"]
         }
     },
     {
         "name": "gelato_audit_print_spec",
-        "description": "Audit artwork pixel resolution, aspect ratio, and bleed compliance against Gelato manufacturing specs to ensure 300+ DPI.",
+        "description": "Audit artwork pixel resolution, aspect ratio, and bleed compliance against Gelato manufacturing specs (300+ DPI benchmark; 0mm bleed compliant for DTG apparel).",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "product_id": {"type": "string", "description": "Gelato product ID or slug"},
-                "image_width_px": {"type": "integer", "description": "Image width in pixels"},
-                "image_height_px": {"type": "integer", "description": "Image height in pixels"}
+                "image_width_px": {"type": "integer", "description": "Image width in pixels (> 0)"},
+                "image_height_px": {"type": "integer", "description": "Image height in pixels (> 0)"}
             },
             "required": ["product_id", "image_width_px", "image_height_px"]
         }
     },
     {
         "name": "gelato_create_order_payload",
-        "description": "Generate schema-valid Gelato API v2 order creation payload ready for publishing or API dispatch.",
+        "description": "Generate a schema-valid Gelato Order API v4 JSON payload (safe 'draft' default, real Gelato v4 productUid, strict public https:// SSRF guard on image_url).",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "product_id": {"type": "string", "description": "Gelato product ID or slug"},
-                "image_url": {"type": "string", "description": "Public HTTPS artwork URL"},
+                "image_url": {"type": "string", "description": "Public HTTPS artwork URL (private/loopback/file:// URLs blocked)"},
+                "order_type": {"type": "string", "enum": ["draft", "order"], "description": "Order mode (default: 'draft')", "default": "draft"},
+                "artwork_title": {"type": "string", "description": "Optional artwork title embedded in item/order metadata"},
                 "recipient_name": {"type": "string", "description": "Customer name", "default": "Jane Doe"},
                 "address_line": {"type": "string", "description": "Street address", "default": "Example Street 1"},
                 "city": {"type": "string", "description": "City", "default": "Berlin"},
@@ -91,7 +93,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "gelato_get_shop_info",
-        "description": "Retrieve Gelato API connection status, plan tier, and active localized manufacturing hubs.",
+        "description": "Report Gelato Product v3 API connection status (live key check when GELATO_API_KEY is set, or honest offline mode report).",
         "inputSchema": {
             "type": "object",
             "properties": {}
@@ -113,7 +115,7 @@ def handle_tool_call(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         return get_shipping_quote(
             product_id=arguments["product_id"],
             destination_country=arguments.get("destination_country", "US"),
-            is_express=arguments.get("is_express", False),
+            is_express=bool(arguments.get("is_express", False)),
             quantity=int(arguments.get("quantity", 1))
         )
 
@@ -142,7 +144,9 @@ def handle_tool_call(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
             address_line=arguments.get("address_line", "Example Street 1"),
             city=arguments.get("city", "Berlin"),
             country=arguments.get("country", "DE"),
-            postal_code=arguments.get("postal_code", "10115")
+            postal_code=arguments.get("postal_code", "10115"),
+            order_type=arguments.get("order_type", "draft"),
+            artwork_title=arguments.get("artwork_title"),
         )
 
     elif name == "gelato_get_shop_info":

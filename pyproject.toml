@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gelato-connector"
-version = "2.5.0"
-description = "Gelato Open API v2 Connector, Localized Multi-Country POD Router, & Antigravity MCP Suite"
+version = "2.6.0"
+description = "Gelato Product v3 & Order v4 API Connector, 10-Hub Local POD Router, FX-Safe Margin Engine & 6-Tool MCP Suite"
 readme = "README.md"
-authors = [{ name = "1nc0gn30", email = "hello@nullai.tech" }]
+authors = [{ name = "Neal Frazier Tech (@1nc0gn30)", email = "hello@nullai.tech" }]
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
