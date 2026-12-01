@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="Gelato Connector v2.6.0: Gelato Product v3 & Order v4 API client, 10-hub local shipping engine, FX-safe margin calculator, 300-DPI bleed auditor, and 6-tool MCP server" width="100%" />
+  <img src="assets/hero-banner.svg" alt="Gelato Connector v2.7.0: Gelato Product v3 & Order v4 API client, 10-hub local shipping engine, FX-safe margin calculator, 300-DPI bleed auditor, and 6-tool MCP server" width="100%" />
 </p>
 
-# Gelato Connector (`v2.6.0`)
+# Gelato Connector (`v2.7.0`)
 
 Zero-dependency Python 3.10+ toolkit and dual-theme loopback browser workstation for Gelato print-on-demand operations: a 7-product reference catalog with Gelato Order API v4 `product_uid`s, a 10-hub local production shipping engine (`US, CA, UK/GB, DE, FR, IT, ES, NL, AU, JP`), an FX-safe multi-currency (`USD, EUR, GBP, CAD, AUD, JPY`) margin calculator, a 300-DPI artwork & bleed auditor, an SSRF-guarded Order API v4 draft payload builder, a hardened loopback HTTP workstation (`127.0.0.1:8116`), and a 6-tool JSON-RPC 2.0 stdio MCP server.
 
@@ -89,7 +89,7 @@ gelato-connector-tui --once --json
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` / `HEAD` | `/health`, `/api/health` | Service status, `v2.6.0`, bound port, `apiConfigured` |
+| `GET` / `HEAD` | `/health`, `/api/health` | Service status, `v2.7.0`, bound port, `apiConfigured` |
 | `GET` / `HEAD` | `/api/stats` | Bundled product count (`7`), hub count (`10`), currencies, MCP tool count (`6`) |
 | `GET` / `HEAD` | `/api/products`, `/api/products/<id>` | Product catalog and single-item lookup |
 | `GET` / `HEAD` | `/api/hubs` | 10 bundled hubs + `FX_TO_USD` reference table |

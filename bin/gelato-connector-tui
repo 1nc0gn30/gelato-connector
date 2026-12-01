@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gelato Connector v2.6.0 — Terminal Summary, Daemon Probe & Local Benchmark.
+"""Gelato Connector v2.7.0 — Terminal Summary, Daemon Probe & Local Benchmark.
 
 Runs the real FX-safe margin and shipping engines for one product across all 10 bundled
 hub countries, probes local :8116 health, times the work, and renders a Unicode braille sparkline.

@@ -1,4 +1,4 @@
-# Gelato Connector v2.6.0 — 15-Second Motion Graphics Showreel Specification
+# Gelato Connector v2.7.0 — 15-Second Motion Graphics Showreel Specification
 
 ## Hero Anchor Shape
 - **Geometric Anchor**: Isometric Wireframe Logistics Astrolabe & 10-Hub Orbital Ring (`#E8C46A` Obsidian Gold + `#2DD4BF` Teal Cyan on `#0B0D12` Obsidian canvas; `#8C6A1D` Burnished Gold + `#0F766E` Deep Teal on `#F6F3EC` Editorial Ivory).
@@ -7,7 +7,7 @@
 ## Scene-by-Scene Timing (15.0s @ 60 fps = 900 Frames)
 1. **0.0s – 2.5s (Frames 0–150) — Aperture Boot & Globe Lock**:
    - Wireframe astrolabe spins up from central point (`easeOutExpo`), resolving 10 golden hub pins (US, CA, UK, DE, FR, IT, ES, NL, AU, JP).
-   - Kinetic title decode: `GELATO CONNECTOR v2.6.0` · `Product v3 & Order v4 API`.
+   - Kinetic title decode: `GELATO CONNECTOR v2.7.0` · `Product v3 & Order v4 API`.
 2. **2.5s – 6.0s (Frames 150–360) — FX-Safe Routing & Margin Calculation**:
    - Split-screen card slide showing a Framed Wooden Canvas order routed domestically in Japan (`650 JPY` -> `$4.33 USD`, `0` customs delay, positive USD margin, `1825 JPY` freight savings vs cross-border).
 3. **6.0s – 10.0s (Frames 360–600) — 300-DPI Print & Bleed Inspection**:

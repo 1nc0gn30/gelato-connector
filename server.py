@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Root launcher for Gelato Connector server (v2.6.0).
+"""Root launcher for Gelato Connector server (v2.7.0).
 
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 """

@@ -1,6 +1,6 @@
 {
   "name": "gelato-connector",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Zero-dependency Gelato Product v3 & Order v4 API connector, 10-hub local print routing engine, FX-safe multi-currency margin calculator, 300-DPI bleed auditor, and 6-tool Antigravity MCP suite.",
   "main": "public/gelato_app.js",
   "scripts": {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GELATO CONNECTOR v2.6.0 — DUAL-THEME DESIGN SYSTEM
+   GELATO CONNECTOR v2.7.0 — DUAL-THEME DESIGN SYSTEM
    Obsidian Gold Dark + Editorial Ivory Light (WCAG AA/AAA Verified)
    Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
    ========================================================================== */
@@ -625,6 +625,12 @@ body::before {
 .data-table tbody tr:hover {
   background: var(--bg-card-subtle);
 }
+
+.data-table tbody tr.best-row td:first-child {
+  border-left: 3px solid var(--emerald);
+}
+.data-table td.pos-val { color: var(--emerald); font-weight: 700; }
+.data-table td.neg-val { color: var(--danger, #F87171); font-weight: 700; }
 
 .hub-pill {
   display: inline-flex;

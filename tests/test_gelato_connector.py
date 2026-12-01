@@ -1,4 +1,4 @@
-"""Unit tests for Gelato Connector v2.6.0.
+"""Unit tests for Gelato Connector v2.7.0.
 
 100% Python Standard Library — Zero External Dependencies.
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
@@ -15,7 +15,7 @@ from gelato_connector.catalog import GELATO_PRODUCTS, get_product, search_catalo
 from gelato_connector.client import GelatoClient, validate_public_https_url
 from gelato_connector.margin_engine import calculate_margins, calculate_multi_channel_margins
 from gelato_connector.mcp_server import TOOLS, handle_tool_call
-from gelato_connector.shipping_engine import LOCAL_HUBS, convert_currency, get_shipping_quote
+from gelato_connector.shipping_engine import LOCAL_HUBS, compare_hub_quotes, convert_currency, get_shipping_quote
 
 
 class TestGelatoCatalog(unittest.TestCase):
@@ -74,6 +74,30 @@ class TestGelatoShipping(unittest.TestCase):
         quote = get_shipping_quote("acrylic_print_16x24", "ZZ")
         self.assertFalse(quote["is_local_production"])
         self.assertNotIn("Regional Regional", quote["production_hub"])
+
+    def test_compare_hubs_ranks_all_ten_by_usd_cost(self):
+        table = compare_hub_quotes("acrylic_print_16x24", 1, False)
+        self.assertEqual(table["count"], 10)
+        self.assertEqual(len(table["rows"]), 10)
+        usds = [r["shipping_cost_usd"] for r in table["rows"]]
+        self.assertEqual(usds, sorted(usds))
+        self.assertEqual(table["best_hub"], table["rows"][0]["hub"])
+        by_code = {r["hub"]: r for r in table["rows"]}
+        self.assertTrue(by_code["US"]["is_local_production"])
+        for code, row in by_code.items():
+            if row["is_local_production"]:
+                from gelato_connector.shipping_engine import LOCAL_HUBS as _HUBS
+                self.assertEqual(row["currency"], _HUBS[code]["currency"])
+            else:
+                self.assertEqual(row["currency"], "USD")
+
+    def test_compare_hubs_rejects_bad_input(self):
+        with self.assertRaises(ValueError):
+            compare_hub_quotes("acrylic_print_16x24", 0)
+        with self.assertRaises(ValueError):
+            compare_hub_quotes("no-such-product", 1)
+        with self.assertRaises(ValueError):
+            compare_hub_quotes("acrylic_print_16x24", True)
 
 
 class TestGelatoMargins(unittest.TestCase):

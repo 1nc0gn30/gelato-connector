@@ -4,5 +4,5 @@ Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 100% Python Standard Library — Zero External Runtime Dependencies.
 """
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 __author__ = "Neal Frazier Tech (@1nc0gn30)"

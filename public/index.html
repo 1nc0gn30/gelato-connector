@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gelato Connector v2.6.0 — Local 10-Hub Print-on-Demand Router &amp; Order API v4 Studio</title>
+  <title>Gelato Connector v2.7.0 — Local 10-Hub Print-on-Demand Router &amp; Order API v4 Studio</title>
   <meta name="description" content="Zero-dependency Gelato Product v3 and Order v4 API connector, 10-hub local print routing optimizer, FX-safe multi-currency margin calculator, 300-DPI bleed auditor, and 6-tool Antigravity MCP suite.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon.png">
@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://gelato.nullai.tech/">
 
   <!-- OpenGraph Meta Tags -->
-  <meta property="og:title" content="Gelato Connector v2.6.0 — Local 10-Hub POD Router &amp; Order v4 Studio">
+  <meta property="og:title" content="Gelato Connector v2.7.0 — Local 10-Hub POD Router &amp; Order v4 Studio">
   <meta property="og:description" content="Zero-dependency Gelato Product v3 &amp; Order v4 API connector, 10 bundled local hubs, FX-safe multi-currency margin engine, 300-DPI bleed auditor, and 6 MCP tools.">
   <meta property="og:url" content="https://gelato.nullai.tech/">
   <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Gelato Connector v2.6.0 — Local 10-Hub POD Router &amp; Order v4 Studio">
+  <meta name="twitter:title" content="Gelato Connector v2.7.0 — Local 10-Hub POD Router &amp; Order v4 Studio">
   <meta name="twitter:description" content="Zero-dependency Gelato Product v3 &amp; Order v4 API client, 10-hub router, FX-safe margin engine, 300-DPI auditor, and 6-tool MCP suite.">
   <meta name="twitter:image" content="https://gelato.nullai.tech/og-image.png">
 
@@ -33,7 +33,7 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "Gelato Connector",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://gelato.nullai.tech/",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Linux, macOS, Windows",
@@ -63,7 +63,7 @@
             "name": "What is Gelato Connector and how many local print hubs are bundled?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Gelato Connector v2.6.0 is a zero-dependency Python 3.10+ and browser workstation for the Gelato Product v3 and Order v4 APIs. It models 7 curated print products across 10 bundled local production hubs (US, CA, UK/GB, DE, FR, IT, ES, NL, AU, JP) with FX-converted shipping and margin math, 300-DPI bleed auditing, safe draft Order v4 JSON synthesis, and 6 stdio MCP tools."
+              "text": "Gelato Connector v2.7.0 is a zero-dependency Python 3.10+ and browser workstation for the Gelato Product v3 and Order v4 APIs. It models 7 curated print products across 10 bundled local production hubs (US, CA, UK/GB, DE, FR, IT, ES, NL, AU, JP) with FX-converted shipping and margin math, 300-DPI bleed auditing, safe draft Order v4 JSON synthesis, and 6 stdio MCP tools."
             }
           },
           {
@@ -117,7 +117,7 @@
         <div>
           <h1 class="brand-title">
             <span>GELATO CONNECTOR</span>
-            <span class="brand-version">v2.6.0</span>
+            <span class="brand-version">v2.7.0</span>
           </h1>
           <p class="brand-sub">Gelato Product v3 &amp; Order v4 API &middot; Loopback :8116</p>
         </div>
@@ -369,7 +369,11 @@
           <button id="btn-export-hubs" type="button" class="btn btn-outline" onclick="runAction('export_hubs')">
             &darr; Export Hubs CSV
           </button>
+          <button id="btn-compare-hubs" type="button" class="btn btn-outline" onclick="runAction('compare_hubs')" title="Rank all 10 hubs by USD-normalized landed cost">
+            Compare All 10 Hubs
+          </button>
         </div>
+        <div id="hubShowdown" style="margin-top:12px;"></div>
 
         <div class="table-responsive">
           <table class="data-table">

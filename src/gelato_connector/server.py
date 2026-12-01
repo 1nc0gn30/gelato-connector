@@ -1,4 +1,4 @@
-"""HTTP & REST API Server for Gelato Connector (v2.6.0).
+"""HTTP & REST API Server for Gelato Connector (v2.7.0).
 
 Port 8116 — Zero external runtime dependencies (100% Python Standard Library).
 Enforces strict loopback Host & exact-port Origin allowlists, 4 HTTP security headers,
@@ -23,7 +23,7 @@ from .catalog import GELATO_PRODUCTS, get_product, list_products
 from .client import GelatoClient
 from .margin_engine import calculate_multi_channel_margins
 from .mcp_server import TOOLS as MCP_TOOLS
-from .shipping_engine import FX_TO_USD, LOCAL_HUBS, get_shipping_quote
+from .shipping_engine import FX_TO_USD, LOCAL_HUBS, compare_hub_quotes, get_shipping_quote
 
 MAX_BODY_BYTES = 1024 * 1024  # 1 MiB
 STUDIO_PORT = 3000
@@ -386,6 +386,14 @@ class GelatoRequestHandler(SimpleHTTPRequestHandler):
 
                 quote = get_shipping_quote(prod_id, dest, is_express, quantity)
                 return self._send_json({"success": True, "shipping": quote})
+
+            if path == "/api/compare-hubs":
+                prod_id = body.get("productId", "acrylic_print_16x24")
+                is_express = bool(body.get("isExpress", False))
+                quantity = _parse_int(body.get("quantity", 1), "quantity", min_val=1)
+
+                table = compare_hub_quotes(prod_id, quantity, is_express)
+                return self._send_json({"success": True, **table})
 
             # Artwork Auditor
             if path == "/api/audit":

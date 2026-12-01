@@ -139,3 +139,36 @@ def get_shipping_quote(
         },
         "freight_savings_vs_cross_border": freight_savings
     }
+
+
+def compare_hub_quotes(
+    product_id: Any,
+    quantity: int = 1,
+    is_express: bool = False,
+) -> Dict[str, Any]:
+    """Quote shipping to every bundled hub country and rank by USD-normalized cost."""
+    if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 1:
+        raise ValueError("Quantity must be a positive integer (>= 1)")
+    rows = []
+    for code in sorted(LOCAL_HUBS.keys()):
+        quote = get_shipping_quote(product_id, code, bool(is_express), quantity)
+        rows.append(
+            {
+                "hub": code,
+                "country": LOCAL_HUBS[code]["country"],
+                "currency": quote["currency"],
+                "shipping_cost": quote["shipping_cost"],
+                "shipping_cost_usd": quote["shipping_cost_usd"],
+                "estimated_transit": quote["estimated_transit"],
+                "is_local_production": quote["is_local_production"],
+                "freight_savings_vs_cross_border": quote["freight_savings_vs_cross_border"],
+            }
+        )
+    rows.sort(key=lambda r: (r["shipping_cost_usd"], r["hub"]))
+    return {
+        "rows": rows,
+        "count": len(rows),
+        "best_hub": rows[0]["hub"] if rows else None,
+        "quantity": quantity,
+        "is_express": bool(is_express),
+    }

@@ -1,5 +1,5 @@
 /**
- * Gelato Connector v2.6.0 — Client Workstation Application
+ * Gelato Connector v2.7.0 — Client Workstation Application
  * Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
  * Live :8116 API Integration + 100% In-Browser FX-Safe Fallback
  */
@@ -146,6 +146,73 @@ let MCP_TOOLS = [
 ];
 
 let daemonLive = false;
+
+function usdOf(amount, curr) {
+  const rate = FX_TO_USD[String(curr || "USD").toUpperCase()] || 1.0;
+  return Math.round(Number(amount) * rate * 100) / 100;
+}
+
+async function renderHubShowdown() {
+  const host = document.getElementById("hubShowdown");
+  if (!host) return;
+  host.textContent = "";
+  const prodEl = document.getElementById("prodSelect");
+  const qtyEl = document.getElementById("orderQuantity");
+  const productId = (prodEl && prodEl.value) || "acrylic_print_16x24";
+  const quantity = Math.max(1, parseInt(qtyEl && qtyEl.value, 10) || 1);
+  let table = null;
+  try {
+    const data = await apiPost("/api/compare-hubs", { productId, quantity, isExpress: false });
+    if (data && data.success && Array.isArray(data.rows)) table = data;
+  } catch (e) {
+    table = null;
+  }
+  let offline = false;
+  if (!table) {
+    offline = true;
+    const rows = Object.entries(HUBS).map(([code, h]) => {
+      const first = Number(h.local_ship_cost) || 0;
+      const total = Math.round((first + first * 0.4 * (quantity - 1)) * 100) / 100;
+      return { hub: code, country: h.country, currency: h.currency, shipping_cost: total, shipping_cost_usd: usdOf(total, h.currency), estimated_transit: "2-4 business days", is_local_production: true, freight_savings_vs_cross_border: 0 };
+    }).sort((a, b) => a.shipping_cost_usd - b.shipping_cost_usd);
+    table = { rows, count: rows.length, best_hub: rows.length ? rows[0].hub : null, quantity, is_express: false };
+  }
+  const title = document.createElement("div");
+  title.className = "eyebrow";
+  title.textContent = "Hub Cost Showdown (USD-normalized)" + (offline ? " — offline estimate" : " — live :8116") + (table.best_hub ? " · Best: " + table.best_hub : "");
+  host.appendChild(title);
+  const wrap = document.createElement("div");
+  wrap.className = "table-responsive";
+  const tbl = document.createElement("table");
+  tbl.className = "data-table";
+  tbl.setAttribute("aria-label", "Hub shipping cost ranking");
+  const head = document.createElement("thead");
+  const hr = document.createElement("tr");
+  ["Hub", "Cost (Local)", "Cost (USD)", "Transit", "Savings vs X-Border"].forEach((h) => {
+    const th = document.createElement("th");
+    th.textContent = h;
+    hr.appendChild(th);
+  });
+  head.appendChild(hr);
+  tbl.appendChild(head);
+  const body = document.createElement("tbody");
+  table.rows.forEach((r, idx) => {
+    const tr = document.createElement("tr");
+    if (idx === 0) tr.className = "best-row";
+    const cur = r.currency || "USD";
+    [[r.hub + " · " + (r.country || ""), null], [fmtMoney(r.shipping_cost, cur) + " " + cur, null], ["$" + Number(r.shipping_cost_usd).toFixed(2), Number(r.shipping_cost_usd) >= 0 ? "pos-val" : "neg-val"], [String(r.estimated_transit || "—"), null], ["$" + Number(r.freight_savings_vs_cross_border || 0).toFixed(2), null]].forEach(([text, cls]) => {
+      const td = document.createElement("td");
+      td.textContent = text;
+      if (cls) td.className = cls;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  tbl.appendChild(body);
+  wrap.appendChild(tbl);
+  host.appendChild(wrap);
+  showToast("Ranked " + table.rows.length + " hubs by landed cost" + (offline ? " (offline estimate)" : ""));
+}
 
 function convertCurrency(amount, fromCurr, toCurr) {
   const src = String(fromCurr || "USD").toUpperCase();
@@ -768,6 +835,8 @@ function runAction(actionName) {
     } else {
       showToast("Clipboard unavailable — copy from the JSON box.");
     }
+  } else if (actionName === "compare_hubs") {
+    renderHubShowdown();
   } else if (actionName === "export_hubs") {
     let csv = "Country Code,Country Name,Currency,Avg Lead Days,Local Carrier,Base Domestic Shipping\n";
     Object.entries(HUBS).forEach(([code, h]) => {
@@ -786,7 +855,7 @@ function runAction(actionName) {
   } else if (actionName === "global_router") {
     const bundle = {
       name: "Gelato Connector Local Dispatch Bundle",
-      version: "2.6.0",
+      version: "2.7.0",
       author: "Neal Frazier Tech (@1nc0gn30)",
       api: {
         products: "https://product.gelatoapis.com/v3",
@@ -801,7 +870,7 @@ function runAction(actionName) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "gelato_dispatch_bundle_v2.6.0.json";
+    a.download = "gelato_dispatch_bundle_v2.7.0.json";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
